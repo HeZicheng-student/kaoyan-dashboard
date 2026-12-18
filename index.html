@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>考研工作台</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <div id="lock" class="lock">
+    <form id="unlockForm" class="lock-card">
+      <div class="eyebrow">KAOYAN WORKBENCH</div>
+      <h1>考研工作台</h1>
+      <p class="muted">请输入口令进入。</p>
+      <label class="sr-only" for="password">口令</label>
+      <input id="password" type="password" autocomplete="current-password" placeholder="口令" required>
+      <button type="submit">进入</button>
+      <p id="lockError" class="error" role="alert"></p>
+      <p class="tiny">前端口令只用于防止随手打开，源码可读，不是强加密。</p>
+    </form>
+  </div>
+
+  <main id="app" hidden>
+    <header class="top">
+      <div>
+        <div class="eyebrow">KAOYAN WORKBENCH</div>
+        <h1>考研工作台</h1>
+        <p class="sub" id="target"></p>
+      </div>
+      <div class="meta">
+        <span id="phase" class="pill"></span>
+        <span id="updated" class="pill subtle"></span>
+      </div>
+    </header>
+
+    <section class="grid" aria-label="看板卡片">
+      <article class="card">
+        <div class="card-head"><h2>倒计时</h2><span class="card-tag">目标</span></div>
+        <div class="countdown"><span id="days">—</span><span>天</span></div>
+        <p class="note" id="examNote"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h2>今日各科时长</h2><span class="card-tag">今日</span></div>
+        <div id="subjectBars" class="bars"></div>
+        <p class="note" id="todayNote"></p>
+      </article>
+
+      <article class="card">
+        <div class="card-head"><h2>本周完成率</h2><span class="card-tag">本周</span></div>
+        <div class="completion" id="completion">—</div>
+        <div class="progress"><div id="completionBar" class="progress-inner"></div></div>
+        <p class="note" id="weekNote"></p>
+      </article>
+
+      <article class="card wide">
+        <div class="card-head"><h2>未来 7 天计划</h2><span class="card-tag">计划</span></div>
+        <ol id="next7" class="next7"></ol>
+      </article>
+    </section>
+
+    <footer class="foot">
+      <div class="note-line">目标分：<span id="targetScore"></span>。2028 年数据以官网为准。</div>
+      <div id="notes" class="notes"></div>
+      <div id="wordLine" class="word-line"></div>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
