@@ -73,7 +73,9 @@
     var completion = data.week && data.week.completion;
     var hasCompletion = completion !== null && completion !== undefined && !isNaN(Number(completion));
     document.getElementById("completion").textContent = hasCompletion ? Math.round(Number(completion)) + "%" : "—";
-    document.getElementById("completionBar").style.width = hasCompletion ? Math.max(0, Math.min(100, Number(completion))) + "%" : "0%";
+    var completionBar = document.getElementById("completionBar");
+    completionBar.style.width = hasCompletion ? Math.max(0, Math.min(100, Number(completion))) + "%" : "0%";
+    completionBar.style.opacity = hasCompletion ? "1" : "0";
     document.getElementById("weekNote").textContent = (data.week && data.week.note) || "";
 
     var list = document.getElementById("next7");
